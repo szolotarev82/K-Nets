@@ -9,7 +9,7 @@ Official PyTorch implementation and reproducible T4 GPU benchmarks for **Kirchho
 ## Core Architecture (`K-Field` $\to$ `K-Tree` $\to$ `K-Flat`)
 
 * **Grounded Group Kirchhoff Activation (`Grounded GKA`):** Replaces `Softmax` and `LayerNorm` with a scale-invariant nonlinear conductive flow divider bounded between circuit ground (`GND = 0 V`) and supply rail ($V_{\mathrm{ref}} = \gamma_N = \kappa\sqrt{N}$).
-* **Hierarchical Kron Reduction (`K-Tree`, $\mathcal{O}(T)$):** Compresses long sequences into causal multiscale trees via Schur-complement coarse-graining, delivering **9.59× speedup** at $T = 8192$ in pure PyTorch without custom CUDA kernels.
+* **Hierarchical Kron Reduction (`K-Tree`)**, complexity $\mathcal{O}(T)$: Compresses long sequences into causal multiscale trees via Schur-complement coarse-graining, delivering **9.59× speedup** at $T = 8192$ in pure PyTorch without custom CUDA kernels.
 * **Continuous RC-Memory Field (`K-Field`):** Stores multiscale temporal context directly across parallel node capacitances ($C_{g,i} > 0$) with $\mathcal{O}(1)$ persistent runtime memory.
 * **Local Memristive Plasticity (`EqProp`, Zero `autograd`):** Trains networks strictly inside `torch.no_grad()` via two-phase local co-content shifts without `loss.backward()`.
 
